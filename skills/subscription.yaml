@@ -1,0 +1,33 @@
+name: subscription
+description: Extracts and tracks subscription details
+triggers:
+  - subscription
+  - subscribe
+  - renew
+  - cancel
+  - recurring payment
+sensitivity: 3
+
+extraction_fields:
+  - name: title
+    type: string
+    required: true
+  - name: amount
+    type: string
+    required: false
+  - name: cycle
+    type: string
+    required: false
+    description: "billing cycle (monthly, yearly, etc.)"
+  - name: renewal_date
+    type: string
+    required: false
+    description: "next renewal date"
+  - name: cancellation_terms
+    type: string
+    required: false
+
+schedules:
+  - type: renewal
+    field: renewal_date
+    remind_before: "3d"

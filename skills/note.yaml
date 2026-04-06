@@ -1,0 +1,7 @@
+name: note
+description: Captures raw input as a plain note
+triggers:
+  - note
+  - remember
+  - save
+sensitivity: 2

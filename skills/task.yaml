@@ -1,0 +1,28 @@
+name: task
+description: Extracts and tracks task details
+triggers:
+  - todo
+  - need to
+  - should
+  - must
+  - task
+  - remind me to
+sensitivity: 2
+
+extraction_fields:
+  - name: description
+    type: string
+    required: true
+  - name: due_date
+    type: string
+    required: false
+    description: "task deadline date"
+  - name: priority
+    type: string
+    required: false
+    description: "priority level (high/medium/low)"
+
+schedules:
+  - type: deadline
+    field: due_date
+    remind_before: "3d"

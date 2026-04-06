@@ -1,0 +1,47 @@
+name: prescription
+description: Extracts and tracks prescription/medication details
+triggers:
+  - prescription
+  - medication
+  - refill
+  - dosage
+  - mg
+  - pill
+  - tablet
+  - capsule
+sensitivity: 4
+
+extraction_fields:
+  - name: medication
+    type: string
+    required: true
+    description: "medication name"
+  - name: dosage
+    type: string
+    required: false
+    description: "dosage amount and unit (e.g. 20mg)"
+  - name: doctor
+    type: string
+    required: false
+    description: "prescribing doctor"
+  - name: pharmacy
+    type: string
+    required: false
+    description: "pharmacy name or location"
+  - name: refill_cycle
+    type: string
+    required: false
+    description: "how often the prescription is refilled (e.g. 30 days, monthly)"
+  - name: quantity
+    type: string
+    required: false
+    description: "quantity per refill"
+  - name: instructions
+    type: string
+    required: false
+    description: "dosing instructions (e.g. take twice daily with food)"
+
+schedules:
+  - type: recurring
+    field: refill_cycle
+    remind_before: "3d"
